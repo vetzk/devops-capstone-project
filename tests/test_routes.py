@@ -133,18 +133,18 @@ class TestAccountService(TestCase):
         response = self.client.get(f"{BASE_URL}/{account.id}", content_type="application/json")
         data = response.get_json()
         self.assertEqual(data['name'], account.name)
-    
+
     def test_get_account_not_found(self):
         """It should not Read an Account that is not found"""
         response = self.client.get(f"{BASE_URL}/0")
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
 
     def test_get_all_accounts(self):
-        account = self._create_accounts(5)
+        self._create_accounts(5)
         response = self.client.get(BASE_URL)
         data = response.get_json()
         self.assertEqual(len(data), 5)
-    
+
     def test_update_account(self):
         """It should Update an existing Account"""
         account = self._create_accounts(1)[0]
@@ -152,7 +152,7 @@ class TestAccountService(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         new_account = response.get_json()
         new_account["name"] = "Test Name"
-        response = self.client.put(f"{BASE_URL}/{new_account['id']}",json=new_account, content_type="application/json")
+        response = self.client.put(f"{BASE_URL}/{new_account['id']}", json=new_account, content_type="application/json")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         updated_account = response.get_json()
         self.assertEqual(updated_account["name"], "Test Name")
@@ -179,9 +179,10 @@ class TestAccountService(TestCase):
         }
         for key, value in headers.items():
             self.assertEqual(response.headers.get(key), value)
-    
+
     def test_cors_security(self):
         """It should return a CORS header"""
         response = self.client.get('/', environ_overrides=HTTPS_ENVIRON)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.headers.get('Access-Control-Allow-Origin'), '*')
+        
