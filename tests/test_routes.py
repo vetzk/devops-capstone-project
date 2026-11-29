@@ -158,3 +158,7 @@ class TestAccountService(TestCase):
         account = self._create_accounts(1)[0]
         result = self.client.delete(f"{BASE_URL}/{account.id}", content_type="application/json")
         self.assertEqual(result.status_code, status.HTTP_204_NO_CONTENT)
+
+    def test_method_not_allowed(self):
+        result = self.client.delete(f"{BASE_URL}")
+        self.assertEqual(result.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
