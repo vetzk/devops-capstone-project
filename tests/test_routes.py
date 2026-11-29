@@ -152,3 +152,9 @@ class TestAccountService(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         updated_account = response.get_json()
         self.assertEqual(updated_account["name"], "Test Name")
+
+    def test_delete_account(self):
+        """It should delete an existing Account"""
+        account = self._create_accounts(1)[0]
+        result = self.client.delete(f"{BASE_URL}/{account.id}", content_type="application/json")
+        self.assertEqual(result.status_code, status.HTTP_204_NO_CONTENT)
