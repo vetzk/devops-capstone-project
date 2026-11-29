@@ -18,8 +18,8 @@ spec:
         app: accounts
     spec:
       containers:
-      - image: |IMAGE_NAME_HERE
-        name: accounts
+      - name: accounts
+        image: IMAGE_NAME_HERE
         resources: {}
 
         env:
